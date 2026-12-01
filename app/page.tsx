@@ -22,7 +22,7 @@ import {
   trustIntro,
   trustItems,
 } from "@/content/home";
-import { industries, industriesIntro } from "@/content/industries";
+import { homeIndustryCards, industriesIntro } from "@/content/industries";
 import { site } from "@/content/site";
 import { filled } from "@/lib/content";
 import { buildFaqPageJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -41,9 +41,8 @@ const Home = () => {
       <Hero content={hero} />
       <IndustryCards
         intro={industriesIntro}
-        industries={industries}
+        items={homeIndustryCards}
         labels={industryCardLabels}
-        basePath="/industries"
       />
       <ServiceGrid
         id="what-we-handle"

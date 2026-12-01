@@ -17,10 +17,10 @@ We market the **whole business (people + process)**, not software. Software and 
 ### Industries we serve (always in this order)
 
 1. **Ecommerce / Shopify brands** — main target. Inbox ownership: order status, delivery issues, returns, replacements within policy, weekly reports. We work inside the client's own helpdesk (Gorgias, Zendesk, Gmail, etc.).
-2. **Car washes and detailers (US)** — main target. Every call and message answered, membership cancellation saves, billing and failed-payment follow-up, damage-claim intake, review replies, weekly owner report. AI front desk + human team.
-3. **Short-term rentals / hospitality** — shown as **experience**, not a sales target. Our team runs 24/7 rostered guest communication (SMS and calls) and back-office support for hosts on Airbnb, Booking.com and other channels through our sister company Virtual Super Host (VSH). Rental enquiries are routed to VSH: the CTA in this section links to https://virtualsuperhost.com.
+2. **Car washes and detailers (US)** — main target. Every call and message answered, membership cancellation saves, billing and failed-payment follow-up, damage-claim intake, review replies, weekly owner report. Human VAs only; live call answering needs a Dedicated plan.
+3. **Short-term rentals / hospitality** — shown as **experience**, not a sales target. Our team runs 24/7 rostered guest communication (SMS and calls) and back-office support for hosts on Airbnb, Booking.com and other channels through our mother company Virtual Super Host (VSH). Property and short-term rental clients are served by VSH: the CTA in this section links to https://virtualsuperhost.com.
 
-More industries will be added later, so keep industries data-driven in `content/industries.ts` (adding one should not require component changes).
+We position as **virtual assistants for any small or medium business**: Shopify and car wash are featured specialties, and other industries are shown as examples (data-driven grid in `content/industries.ts`), not limits. Keep industries data-driven (adding one should not require component changes).
 
 ### Tone and claims (VERY IMPORTANT)
 
@@ -121,7 +121,7 @@ app/
   opengraph-image.tsx
   icon.tsx (or icon.png)
   services/page.tsx
-  industries/page.tsx        # one page, sections in order with ids: #ecommerce, #car-wash, #short-term-rentals
+  who-we-help/page.tsx       # "Who we help" (was /industries, 308 redirect in next.config.ts): #ecommerce, #car-wash, #other-industries, #short-term-rentals
   portfolio/page.tsx
   portfolio/[slug]/page.tsx
   pricing/page.tsx
@@ -184,12 +184,12 @@ public/
 
 ## 7. Pages and content
 
-Navigation (header): Home · Services · Industries · Portfolio · Pricing · About · Contact, plus a primary button **"Book a call"** (links to `/contact`).
+Navigation (header): Home · Services · Who we help · Portfolio · Pricing · About · Contact, plus a primary button **"Book a call"** (links to `/contact`).
 Footer: short company line, nav links, Careers, Privacy, Terms, email, business address (`TODO: business postal address`), © year.
 
 ### Home (`/`)
-1. Hero — H1 example: "Customer support and back-office operations, handled." Sub: an experienced managed support team for ecommerce brands and car washes; plans from $600/month. Buttons: "Book a 20-minute call" and "See how we work".
-2. Industry cards linking to `/industries#…`, in order: Ecommerce, Car wash, Short-term rentals (the last one styled as "Our experience" and linking to VSH).
+1. Hero — H1 example: "Customer support and back-office operations, handled." Sub: virtual assistants for small and medium businesses, specialists in Shopify and car washes, ready for any industry; weekday, weekend or 24/7 coverage; from $2.80/hr. Buttons: "Book a 20-minute call" and "See how we work".
+2. Industry cards linking to `/who-we-help#…`, in order: Ecommerce, Car wash, Any other business.
 3. What we take off your plate — inbox and messaging, phone/SMS follow-up, order and booking workflows, reviews, data entry and reconciliation, weekly reporting.
 4. How it works — Discovery call → Onboarding (5–10 business days: tools, playbooks, authority limits) → Go live on one queue → Weekly report and QA.
 5. Experience highlight — our team's 24/7 rostered support operations (guest communication across Airbnb, Booking.com and other channels via VSH). Numbers only as `TODO:` placeholders.
@@ -199,15 +199,16 @@ Footer: short company line, nav links, Careers, Privacy, Terms, email, business 
 
 ### Services (`/services`)
 - Customer support desk (email, chat, SMS, social DMs) — shared or dedicated.
-- Phone and messaging coverage (incl. AI front desk + human follow-up for high-volume businesses).
+- Phone and messaging coverage (live calls on Dedicated plans; missed calls returned on shared plans; AI tools paid by the client).
+- General / Admin VA — email and calendar, research and data entry, lead lists and CRM, social scheduling, bookkeeping support, document prep.
 - Back-office operations — order/booking workflows, CRM upkeep, data validation, reconciliation, review replies.
 - Tech-enabled operations — helpdesk setup, automations, integrations, and booking/channel sync. Keep this as a supporting service; mention that developer-led work is quoted separately.
 - For each service: what's included, what we escalate to you, typical outcomes (no invented numbers).
 
-### Industries (`/industries`)
-One page, sections in this order with anchor ids. Each section: the problem in their words → what we handle → what stays with you (escalations) → CTA.
+### Who we help (`/who-we-help`)
+One page, sections in this order with anchor ids (plus `#other-industries` grid after car wash). Each section: the problem in their words → what we handle → what stays with you (escalations) → CTA.
 - `#ecommerce` — Shopify/DTC: order status, delivery exceptions, returns intake, replacements within policy, weekly recurring-issue report. Works in the client's helpdesk. CTA: book a call.
-- `#car-wash` — every call answered, membership saves (pause/downgrade offers), failed-payment follow-up, damage-claim intake, Google review replies, weekly owner report. CTA: free missed-call audit / book a call.
+- `#car-wash` — messages answered and missed calls returned, membership saves (pause/downgrade offers), failed-payment follow-up, damage-claim intake, Google review replies, weekly owner report. CTA: free missed-call audit / book a call.
 - `#short-term-rentals` — labelled "Our experience": guest messaging and calls 24/7, check-in/out questions, issue escalation to hosts/cleaners, reviews, multi-channel booking coordination, delivered through VSH. CTA: "Visit Virtual Super Host" (external link, `rel="noopener"`).
 
 ### Portfolio (`/portfolio`, `/portfolio/[slug]`)
@@ -219,11 +220,11 @@ Each detail page: context → challenge → what the team did → result (`TODO`
 Show a small note: "Work delivered by our team at Virtual Super Host."
 
 ### Pricing (`/pricing`)
-- Support Desk (shared): from $600/month — one brand, one queue, agreed weekday window.
-- Dedicated Seat: from $600/month — named agent + trained backup, 30-day paid pilot.
-- Extended coverage: $760/month for 200 reserved hours.
-- Car wash AI + human desk: from $600/site/month; 14-day pilot available.
-- Notes: prepaid monthly in USD, 30-day paid pilot, developer and automation work quoted separately.
+Hourly, labor-only pricing (see `content/pricing.ts` for the full wording):
+- Shared VA from $2.80/hr, Dedicated VA from $3.70/hr, 24/7 Coverage $3.70/hr, Dedicated 24/7 custom quote.
+- Weekend Shared $3.40/hr, Weekend Dedicated $4.50/hr (billed per weekend); public holidays at the weekend rate.
+- Car Wash VA Desk: human VAs only, priced at the standard rates.
+- Notes: prepaid monthly in USD, 30-day paid pilot, labor only (software, tools and AI paid by the client), developer and automation work quoted separately.
 Keep all numbers in `content/pricing.ts` so the founders can edit them. Add a pricing FAQ.
 
 ### About (`/about`)

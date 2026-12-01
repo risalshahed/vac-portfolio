@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import { ExternalLink } from "lucide-react";
 import AppointmentPicker from "@/components/booking/AppointmentPicker";
 import InquiryForm from "@/components/booking/InquiryForm";
 import Input from "@/components/ui/Input";
@@ -7,9 +8,11 @@ import Textarea from "@/components/ui/Textarea";
 import {
   bookingFields,
   bookingSection,
+  bookingServiceNote,
   bookingServiceOptions,
   type BookingFieldKey,
 } from "@/content/booking";
+import { uiText } from "@/content/site";
 
 // The contact form on the same page already uses ids like "name", so ids are prefixed.
 const ID_PREFIX = "booking-";
@@ -81,6 +84,19 @@ const BookingForm = ({ className, header }: BookingFormProps) => {
           options={bookingServiceOptions}
           wrapperClassName="sm:col-span-2"
         />
+        <p className="-mt-2 text-sm leading-relaxed text-navy/70 sm:col-span-2">
+          {bookingServiceNote.text}{" "}
+          <a
+            href={bookingServiceNote.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded font-semibold text-primary-dark underline-offset-2 hover:underline"
+          >
+            {bookingServiceNote.link.label}
+            <ExternalLink aria-hidden="true" className="size-3.5" />
+            <span className="sr-only"> {uiText.opensInNewTab}</span>
+          </a>
+        </p>
       </div>
 
       <Textarea {...field("details")} maxLength={1000} rows={5} />

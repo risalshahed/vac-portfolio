@@ -1,4 +1,4 @@
-import { site } from "@/content/site";
+import { site, vshRoutingNote, vshUrl } from "@/content/site";
 
 // Copy for the "Book a call" calendar + inquiry form on /contact.
 
@@ -11,8 +11,17 @@ export const bookingServiceOptions = [
     label: "Shopify / Ecommerce support",
   },
   { value: "Car wash / Detailing desk", label: "Car wash / Detailing desk" },
-  { value: "Short-term rentals", label: "Short-term rentals" },
+  { value: "General / Admin VA", label: "General / Admin VA" },
+  { value: "Dedicated VA", label: "Dedicated VA" },
+  { value: "24/7 coverage", label: "24/7 coverage" },
+  { value: "Other industry", label: "Other industry" },
 ];
+
+/** Shown under the service dropdown: property leads go to VSH. */
+export const bookingServiceNote = {
+  text: vshRoutingNote,
+  link: { label: "Visit Virtual Super Host", href: vshUrl },
+};
 
 // Form fields. `key` is the input name; the server action reads the same list.
 export const bookingFields = [

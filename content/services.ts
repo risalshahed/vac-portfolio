@@ -5,14 +5,14 @@ export const servicesPage: InnerPage = {
   meta: {
     title: "Services",
     description:
-      "Managed customer support, phone and SMS coverage, back-office operations and tech-enabled workflows, run by an experienced team inside your own tools.",
+      "Virtual assistants for customer support, phones, back office and general admin, working inside your own tools with weekday, weekend or 24/7 coverage.",
     path: "/services",
   },
   heading: {
     eyebrow: "Services",
-    title: "One team for your support and back office",
+    title: "Virtual assistants for your support, admin and back office",
     intro:
-      "We run the day-to-day work inside your tools, follow your policies, and escalate the decisions that should stay with you. Every service comes with QA and a weekly report.",
+      "Our virtual assistants run the day-to-day work inside your tools, follow your policies, and escalate the decisions that should stay with you. Every service comes with QA and a weekly report.",
   },
   breadcrumbs: [homeCrumb, { label: "Services", href: "/services" }],
 };
@@ -72,10 +72,11 @@ export const services: Service[] = [
     id: "phone-messaging",
     title: "Phone and messaging coverage",
     summary:
-      "Calls and texts answered, follow-ups made, and nothing left in voicemail. For high-volume businesses we pair an AI front desk with our human team.",
+      "Calls and texts handled, follow-ups made, and missed calls returned. Live call answering is available on Dedicated plans.",
     included: [
-      "Inbound calls and texts answered during your agreed hours",
-      "AI front desk for routine questions and call capture, with human follow-up",
+      "Inbound texts answered during your agreed hours",
+      "Live calls answered on Dedicated plans",
+      "On shared plans, missed calls and voicemails returned within the first-reply time",
       "Outbound follow-up calls and SMS (missed calls, failed payments, callbacks)",
       "Call notes logged in your CRM or helpdesk",
       "Scripts and call flows agreed with you before go-live",
@@ -91,6 +92,7 @@ export const services: Service[] = [
       "A clear record of every conversation",
     ],
     icon: "PhoneCall",
+    note: "Phone numbers, call minutes, SMS credits and any AI tools are paid by you directly.",
   },
   {
     id: "back-office",
@@ -116,6 +118,31 @@ export const services: Service[] = [
       "Your team gets hours back each week for higher-value work",
     ],
     icon: "ClipboardList",
+  },
+  {
+    id: "general-admin",
+    title: "General / Admin VA",
+    summary:
+      "The everyday admin most small and medium businesses ask for first, handled by a virtual assistant who follows your written process.",
+    included: [
+      "Email and calendar management",
+      "Research and data entry",
+      "Lead lists and CRM updates",
+      "Social media scheduling",
+      "Bookkeeping support",
+      "Document prep",
+    ],
+    escalatedToYou: [
+      "Decisions above your written limits",
+      "Professional advice that needs a license (legal, medical, financial or tax)",
+      "Work outside the agreed scope or hours",
+    ],
+    outcomes: [
+      "Routine admin done every day to a written process",
+      "Your inbox, calendar and records kept up to date",
+      "More of your week free for the work only you can do",
+    ],
+    icon: "BriefcaseBusiness",
   },
   {
     id: "tech-enabled",

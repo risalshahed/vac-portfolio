@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 type SectionProps = {
   /** id of the heading inside this section (for aria-labelledby). */
   labelledBy: string;
-  /** Anchor id, e.g. "ecommerce" on /industries. */
+  /** Anchor id, e.g. "ecommerce" on /who-we-help. */
   id?: string;
   tone?: "white" | "surface" | "navy";
   size?: "default" | "narrow";

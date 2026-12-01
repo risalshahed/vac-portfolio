@@ -28,7 +28,7 @@ export const aboutPage: InnerPage & {
     eyebrow: "About",
     title: "A support team you can rely on",
     intro:
-      "Virtual Assist Club runs customer support and back-office operations for businesses in the US and UK, with an experienced team based in Dhaka, Bangladesh.",
+      "Virtual Assist Club provides virtual assistants for customer support, back-office and admin work for businesses in the US and UK, with an experienced team based in Dhaka, Bangladesh. Weekday, weekend or 24/7 coverage.",
   },
   mission: {
     eyebrow: "Our mission",
@@ -48,7 +48,7 @@ export const aboutPage: InnerPage & {
     eyebrow: "Our team",
     title: "Based in Dhaka, working on your hours",
     intro:
-      "Our team works rostered evening and night shifts in Dhaka, which lines up with the US and UK working day.",
+      "Our team works rostered shifts in Dhaka, so we can offer weekday, weekend or 24/7 coverage on US and UK hours.",
   },
   teamPointsTitle: "What every agent brings",
   teamPoints: [

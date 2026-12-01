@@ -7,7 +7,7 @@ export const site: SiteConfig = {
   email: "connect@virtualassistclub.com",
   tagline: "Customer support and back-office operations, handled.",
   description:
-    "Experienced managed support team for ecommerce brands and US car washes. We run your inbox, calls and back office so you can focus on growth.",
+    "Virtual assistants for US and UK small and medium businesses. Specialists in Shopify and car washes, ready for any industry. Weekday, weekend or 24/7 coverage.",
   locale: "en_US",
   address: "TODO: business postal address",
   // Components should fall back to /contact while this is still a TODO.
@@ -15,7 +15,7 @@ export const site: SiteConfig = {
   nav: [
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
-    { label: "Industries", href: "/industries" },
+    { label: "Who we help", href: "/who-we-help" },
     { label: "Portfolio", href: "/portfolio" },
     { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
@@ -42,6 +42,10 @@ export const vshUrl = "https://virtualsuperhost.com";
 export const homeCrumb: NavLink = { label: "Home", href: "/" };
 
 export const vshNote = "Work delivered by our team at Virtual Super Host.";
+
+/** Routes property leads to VSH. */
+export const vshRoutingNote =
+  "Property and short-term rental clients are served by our mother company, Virtual Super Host.";
 
 export const footer = {
   blurb:

@@ -86,6 +86,26 @@ export type Industry = {
   icon?: string;
 };
 
+/** Card on the home page that links to a section of /who-we-help (or elsewhere). */
+export type IndustryCardItem = {
+  id: string;
+  name: string;
+  summary: string;
+  href: string;
+  icon?: string;
+};
+
+/** Example industry in the "Who we help" grid. */
+export type IndustryExample = {
+  name: string;
+  /** e.g. "Amazon, Etsy, eBay…" */
+  examples?: string;
+  /** Typical VA work for this industry. */
+  work: string;
+  note?: string;
+  icon?: string;
+};
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -114,6 +134,8 @@ export type PricingPlan = {
   tagline?: string;
   price: string;
   priceNote?: string;
+  /** Small print under the price, e.g. minimum hours and approximate monthly cost. */
+  priceDetail?: string;
   description: string;
   features: string[];
   highlighted?: boolean;
@@ -127,6 +149,28 @@ export type PlanComparison = {
   planIds: string[];
   /** One value per plan, in the same order as planIds. */
   rows: { label: string; icon?: string; values: string[] }[];
+};
+
+/** All plans in one table: one row per plan, one value per column. */
+export type PlansAtAGlance = {
+  intro: SectionIntro;
+  /** Header for the first column, e.g. "Plan and rate". */
+  planLabel: string;
+  columns: { label: string; icon?: string }[];
+  rows: { plan: string; rate: string; values: string[] }[];
+};
+
+/** A titled group of bullet lists, e.g. "Every plan includes". */
+export type DetailGroup = {
+  title: string;
+  items: string[];
+  marker?: "check" | "escalate" | "outcome";
+};
+
+export type DetailGroupsContent = {
+  intro: SectionIntro;
+  groups: DetailGroup[];
+  cta?: Cta;
 };
 
 export type Founder = {

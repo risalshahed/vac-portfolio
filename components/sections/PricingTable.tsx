@@ -1,33 +1,51 @@
 import Section from "@/components/layout/Section";
 import DetailList from "@/components/sections/DetailList";
+import SectionHeader from "@/components/sections/SectionHeader";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import { isFilled, resolveCta } from "@/lib/content";
 import { cn } from "@/lib/utils";
-import type { PricingPlan } from "@/types/content";
+import type { PricingPlan, SectionIntro } from "@/types/content";
 
 type PricingTableProps = {
   id: string;
-  /** Visually hidden h2 for the plan grid. */
+  /** Visually hidden h2 for the plan grid (used when there is no intro). */
   title: string;
+  /** Visible heading block; replaces the hidden h2. */
+  intro?: SectionIntro;
   /** Already passed through filled(). */
   plans: PricingPlan[];
   labels: { features: string };
+  /** Note under the grid, e.g. "Rates are for labor only…". */
+  footnote?: string;
+  tone?: "white" | "surface";
 };
 
-const PricingTable = ({ id, title, plans, labels }: PricingTableProps) => {
+const PricingTable = ({
+  id,
+  title,
+  intro,
+  plans,
+  labels,
+  footnote,
+  tone = "white",
+}: PricingTableProps) => {
   if (plans.length === 0) return null;
 
   const titleId = `${id}-title`;
 
   return (
-    <Section id={id} labelledBy={titleId}>
-      <h2 id={titleId} className="sr-only">
-        {title}
-      </h2>
+    <Section id={id} labelledBy={titleId} tone={tone}>
+      {intro ? (
+        <SectionHeader id={titleId} intro={intro} className="mb-10" />
+      ) : (
+        <h2 id={titleId} className="sr-only">
+          {title}
+        </h2>
+      )}
 
-      {/* Two columns keep Support Desk and Dedicated Seat side by side. */}
+      {/* Two columns keep Shared VA and Dedicated VA side by side. */}
       <ul className="grid gap-6 md:grid-cols-2">
         {plans.map((plan) => {
           const cta = resolveCta(plan.cta);
@@ -65,6 +83,11 @@ const PricingTable = ({ id, title, plans, labels }: PricingTableProps) => {
                     <span className="text-navy/70">{plan.priceNote}</span>
                   )}
                 </p>
+                {isFilled(plan.priceDetail) && (
+                  <p className="mt-2 text-sm leading-relaxed text-navy/70">
+                    {plan.priceDetail}
+                  </p>
+                )}
 
                 <p className="mt-4 leading-relaxed text-navy/75">
                   {plan.description}
@@ -95,6 +118,17 @@ const PricingTable = ({ id, title, plans, labels }: PricingTableProps) => {
           );
         })}
       </ul>
+
+      {isFilled(footnote) && (
+        <p
+          className={cn(
+            "mt-8 rounded-xl border border-navy/10 p-5 text-sm leading-relaxed text-navy/80",
+            tone === "surface" ? "bg-white" : "bg-surface",
+          )}
+        >
+          {footnote}
+        </p>
+      )}
     </Section>
   );
 };

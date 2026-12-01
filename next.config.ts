@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  // The Industries page was renamed to "Who we help".
+  redirects: async () => {
+    return [
+      { source: "/industries", destination: "/who-we-help", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

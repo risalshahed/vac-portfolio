@@ -27,17 +27,42 @@ export const homeFaq: FaqItem[] = [
       "We use multi-factor authentication and least-privilege access on every account, never take card numbers, and review a sample of tickets every week for quality and policy.",
   },
   {
-    question: "Which hours can you cover?",
+    question: "Do you work with my industry?",
     answer:
-      "Our team works rostered shifts, including evenings and nights in Dhaka time, which lines up with US and UK business hours. We agree your coverage window during onboarding.",
+      "Very likely. We specialise in Shopify brands and car washes, and our virtual assistants can take on any task done on a computer or phone that follows a written process: customer support by email, chat and DMs, order and booking changes, CRM updates and data entry, review replies, scheduling, research and admin. Property and short-term rental clients are served by our mother company, Virtual Super Host.",
+  },
+  {
+    question: "Can I get 24/7 coverage?",
+    answer:
+      "Yes. 24/7 Coverage is $3.70/hr with a shared team on rostered shifts, including nights and weekends. The minimum is 8 hours a day, at any hours you choose, 7 days a week. Dedicated 24/7, with named VAs who work only for you on rotating shifts, is quoted per client.",
+  },
+  {
+    question: "Do you cover weekends?",
+    answer:
+      "Yes. Weekend Shared is $3.40/hr with a minimum of 8 hours per weekend, and Weekend Dedicated is $4.50/hr with a minimum of 16 hours per weekend. Both include a short Monday handover report. If you choose 24/7 Coverage, weekend hours are already included.",
   },
 ];
 
 export const pricingFaq: FaqItem[] = [
   {
+    question: "What does $2.80/hr include?",
+    answer:
+      "$2.80/hr is the Shared VA rate. You get a trained team that also works other clients' queues, led by a named lead agent with a backup, for one agreed window of at least 8 hours a day, Monday to Friday, with a first reply within 1 hour. Like every plan, it includes onboarding and a written playbook, written escalation and refund limits, work inside your own tools, weekly QA on a sample of conversations and a weekly report.",
+  },
+  {
+    question: "Are software and tools included in the rate?",
+    answer:
+      "No. Rates are for labor only. Software, tools, subscriptions and other third-party costs are billed separately or paid by the client. That includes phone numbers, call minutes, SMS credits and AI tools.",
+  },
+  {
     question: "How does billing work?",
     answer:
-      "Plans are prepaid monthly in USD. We send an invoice before the start of each month.",
+      "Rates are per hour of reserved time, not per ticket or per task. Plans are prepaid monthly in USD, and unused hours don't carry over, because the VA's time is reserved for you. Extra hours outside the agreed window are billed at the same rate, only when you approve them in advance. Weekend plans are billed by the weekend. We send an invoice before the start of each month.",
+  },
+  {
+    question: "What's the difference between Shared VA and Dedicated VA?",
+    answer:
+      "Shared VA ($2.80/hr) is a trained team that also works other clients' queues, with a first reply within 1 hour; missed calls and voicemails are returned within that time. Dedicated VA ($3.70/hr) is one named VA who works only for you, with a trained backup for leave, a first reply within 15 minutes, and live chat and calls answered.",
   },
   {
     question: "What is the 30-day paid pilot?",
@@ -45,19 +70,14 @@ export const pricingFaq: FaqItem[] = [
       "Your first month runs as a pilot at the normal plan price. You see the quality of our work, our weekly reports and how we handle escalations before committing longer term.",
   },
   {
-    question: "Is there a pilot for car washes?",
+    question: "How is car wash support priced?",
     answer:
-      "Yes. The Car Wash AI + Human Desk has a 14-day pilot available, so you can see how many calls, saves and payment recoveries we handle for your site.",
-  },
-  {
-    question: "What's the difference between Support Desk and Dedicated Seat?",
-    answer:
-      "Support Desk is a shared team: your queue is worked during an agreed weekday window by agents who also support other clients. Dedicated Seat gives you a named agent who works only on your account, a full shift reserved for you and a named, trained backup.",
+      "The Car Wash VA Desk uses human VAs only and is priced at the standard Shared, Dedicated or 24/7 rates. Live call answering needs a Dedicated plan. Calls outside covered hours go to the site's voicemail and get a callback in the next shift, or you can choose 24/7 coverage.",
   },
   {
     question: "Are automations and integrations included?",
     answer:
-      "Light helpdesk setup is part of onboarding. Developer-led work, such as custom integrations, automations or booking sync, is scoped and quoted separately.",
+      "Light helpdesk setup is part of onboarding. Developer or automation build work, such as custom integrations or booking sync, is scoped and quoted separately.",
   },
   {
     question: "Can we change plans later?",

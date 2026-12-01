@@ -7,20 +7,20 @@ import type {
   ProcessStep,
   SectionIntro,
 } from "@/types/content";
-import { vshNote, vshUrl } from "@/content/site";
+import { vshNote, vshRoutingNote, vshUrl } from "@/content/site";
 
 export const homeMeta: PageMeta = {
-  title: "Managed customer support and back office",
+  title: "Virtual assistants for small and medium businesses",
   description:
-    "An experienced managed support team for ecommerce brands and US car washes. We run your inbox, calls and back office. Plans from $600/month. Book a call.",
+    "Virtual assistants for small and medium businesses in the US and UK. Shopify and car wash specialists, with weekday, weekend or 24/7 coverage from $2.80/hr.",
   path: "/",
 };
 
 export const hero: Hero = {
-  eyebrow: "Managed support for US and UK businesses",
+  eyebrow: "Virtual assistants for US and UK businesses",
   title: "Customer support and back-office operations, handled.",
   subtitle:
-    "An experienced managed support team for ecommerce brands and car washes. We work inside your tools, follow your policies and send you a report every week. Plans from $600/month.",
+    "Experienced virtual assistants for small and medium businesses: specialists in Shopify and car washes, ready for any industry. We work inside your tools, follow your policies and send you a report every week. Weekday, weekend or 24/7 coverage.",
   primaryCta: {
     label: "Book a 20-minute call",
     href: "/contact",
@@ -32,14 +32,14 @@ export const hero: Hero = {
     href: "#how-it-works",
     variant: "secondary",
   },
-  note: "Prepaid monthly in USD. 30-day paid pilot available.",
+  note: "From $2.80/hr. Prepaid monthly in USD. 30-day paid pilot available.",
 };
 
 export const plateIntro: SectionIntro = {
   eyebrow: "What we take off your plate",
   title: "The daily work that keeps customers happy",
   intro:
-    "From the first message to the weekly report, our team handles the repeatable work so you can focus on running the business.",
+    "From the first message to the weekly report, our virtual assistants handle the repeatable work so you can focus on running the business.",
 };
 
 export const plateItems: FeatureItem[] = [
@@ -118,8 +118,7 @@ export const experienceHighlight: ExperienceHighlight = {
   intro: {
     eyebrow: "Our experience",
     title: "Our team already runs 24/7 support operations",
-    intro:
-      "Through our sister company Virtual Super Host, our team runs rostered, round-the-clock guest communication and back-office support for short-term rental hosts on Airbnb, Booking.com and other channels.",
+    intro: `Through our mother company Virtual Super Host, our team runs rostered, round-the-clock guest communication and back-office support for short-term rental hosts on Airbnb, Booking.com and other channels. ${vshRoutingNote}`,
   },
   points: [
     "24/7 rostered shifts with named agents and trained backups",
@@ -186,7 +185,6 @@ export const trustItems: FeatureItem[] = [
 
 export const industryCardLabels = {
   learnMore: "Learn more",
-  experienceLabel: "Our experience",
 };
 
 export const homeFaqIntro: SectionIntro = {

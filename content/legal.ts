@@ -153,7 +153,7 @@ export const termsPage: LegalPage = {
       id: "other-sites",
       title: "Links to other websites",
       paragraphs: [
-        "Some pages link to other websites, such as our sister company Virtual Super Host. We are not responsible for the content or policies of those sites.",
+        "Some pages link to other websites, such as our mother company Virtual Super Host. We are not responsible for the content or policies of those sites.",
       ],
     },
     {
