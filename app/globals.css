@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
+/* Brand colours: change a value here and every utility (bg-primary, text-secondary, …) updates.
+   Mirror hex changes in lib/brand.ts (OG image + favicon can't read CSS). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-primary: #f73f27;
+  /* Deeper shades keep small text and white-on-primary buttons at WCAG AA (≥4.5:1). */
+  --brand-primary-dark: #c92f18;
+  --brand-primary-darker: #a8240f;
+  --brand-primary-light: #fff1ee;
+  /* Lighter coral for text on navy (5.3:1). */
+  --brand-primary-on-dark: #ff6a55;
+  --brand-secondary: #112742;
+  --brand-secondary-light: #1d3a5f;
+  --brand-surface: #f5f7fa;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--brand-primary);
+  --color-primary-dark: var(--brand-primary-dark);
+  --color-primary-darker: var(--brand-primary-darker);
+  --color-primary-light: var(--brand-primary-light);
+  --color-primary-on-dark: var(--brand-primary-on-dark);
+  --color-secondary: var(--brand-secondary);
+  --color-secondary-light: var(--brand-secondary-light);
+  /* "navy" is kept as an alias of secondary so existing classes keep working. */
+  --color-navy: var(--brand-secondary);
+  --color-surface: var(--brand-surface);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* inline: --font-inter is set by next/font on <html> at runtime */
+@theme inline {
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-navy;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

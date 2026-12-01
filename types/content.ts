@@ -1,0 +1,211 @@
+// Shared types for everything in content/*.ts
+
+export type NavLink = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+export type Cta = NavLink & {
+  variant?: "primary" | "secondary" | "ghost";
+  /** Points at site.bookingUrl when filled (falls back to href). */
+  booking?: boolean;
+};
+
+export type SiteConfig = {
+  name: string;
+  shortName: string;
+  url: string;
+  email: string;
+  tagline: string;
+  description: string;
+  locale: string;
+  address?: string;
+  bookingUrl?: string;
+  nav?: NavLink[];
+  headerCta?: Cta;
+  footerLinks?: NavLink[];
+  socialLinks?: NavLink[];
+};
+
+export type PageMeta = {
+  title: string;
+  description: string;
+  path: string;
+};
+
+/** Meta, h1 block and breadcrumb trail (Home first, current page last) for an inner page. */
+export type InnerPage = {
+  meta: PageMeta;
+  heading: SectionIntro;
+  breadcrumbs: NavLink[];
+};
+
+export type FeatureItem = {
+  title: string;
+  description: string;
+  icon?: string; // lucide-react icon name
+};
+
+export type ProcessStep = {
+  title: string;
+  description: string;
+  duration?: string;
+};
+
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export type Service = {
+  id: string;
+  title: string;
+  summary: string;
+  included: string[];
+  escalatedToYou: string[];
+  outcomes: string[];
+  icon?: string;
+  note?: string;
+};
+
+export type Industry = {
+  id: string; // used as the anchor on /industries
+  name: string;
+  shortName: string;
+  label?: string; // e.g. "Our experience"
+  isExperience?: boolean; // shown as experience rather than a sales target
+  summary: string;
+  problem: string;
+  weHandle: string[];
+  staysWithYou: string[];
+  cta: Cta;
+  secondaryCta?: Cta;
+  /** Small print under the CTAs, e.g. the VSH delivery note. */
+  note?: string;
+  icon?: string;
+};
+
+export type CaseStudy = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** 140–160 characters, used for the detail page's meta description. */
+  metaDescription: string;
+  /** Badge and eyebrow, e.g. "Internal operations tool". */
+  label?: string;
+  icon?: string;
+  /** One sentence or short paragraph per item; each fully written or a whole "TODO: …". */
+  context: string[];
+  problem: string;
+  approach: string[];
+  /** Same rule as context. Hidden everywhere while every item is a TODO. */
+  outcome: string[];
+  tags: string[];
+  stack?: string[];
+  deliveredVia?: string;
+  featured?: boolean;
+};
+
+export type PricingPlan = {
+  id: string;
+  name: string;
+  /** Short badge that tells similar plans apart, e.g. "Shared team". */
+  tagline?: string;
+  price: string;
+  priceNote?: string;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
+  cta: Cta;
+};
+
+/** Side-by-side comparison of two or more plans. */
+export type PlanComparison = {
+  intro: SectionIntro;
+  /** Plan ids, in column order; each must exist in pricingPlans. */
+  planIds: string[];
+  /** One value per plan, in the same order as planIds. */
+  rows: { label: string; icon?: string; values: string[] }[];
+};
+
+export type Founder = {
+  name: string;
+  role: string;
+  /** One sentence per item. Each item is fully written or a whole "TODO: …". */
+  bio: string[];
+  image?: string;
+  imageAlt?: string;
+};
+
+export type Role = {
+  title: string;
+  summary: string;
+  responsibilities: string[];
+};
+
+export type RoleLabels = {
+  responsibilities: string;
+  apply: string;
+};
+
+export type SelectOption = {
+  value: string;
+  label: string;
+};
+
+export type SectionIntro = {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+};
+
+export type Hero = {
+  eyebrow?: string;
+  title: string;
+  subtitle: string;
+  primaryCta: Cta;
+  secondaryCta?: Cta;
+  note?: string;
+};
+
+export type Stat = {
+  value: string;
+  label: string;
+};
+
+export type CtaBannerContent = {
+  title: string;
+  description: string;
+  primaryCta: Cta;
+  secondaryCta?: Cta;
+};
+
+export type ExperienceHighlight = {
+  intro: SectionIntro;
+  points: string[];
+  stats: Stat[];
+  note: string;
+  cta: Cta;
+};
+
+export type LegalSection = {
+  id: string;
+  title: string;
+  /** Each item fully written or a whole "TODO: …"; a section with none left is hidden. */
+  paragraphs: string[];
+};
+
+/** Privacy, Terms and other plain-language legal pages. */
+export type LegalPage = InnerPage & {
+  /** Always shown: tells readers the page is still being reviewed. */
+  notice: { title: string; description: string };
+  sections: LegalSection[];
+  contact: SectionIntro;
+};
+
+/** "What do you need?" option on the contact form. */
+export type ContactTopicOption = SelectOption & {
+  /** Short tag for the notification email subject, e.g. "Audit". */
+  subjectTag: string;
+};
