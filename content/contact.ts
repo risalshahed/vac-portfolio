@@ -26,6 +26,12 @@ export const contactTopics = [
     label: "Free missed-call audit (car washes)",
     subjectTag: "Audit",
   },
+  { value: "sales-support", label: "Sales support", subjectTag: "Sales" },
+  {
+    value: "marketing-operations",
+    label: "Marketing operations",
+    subjectTag: "Marketing",
+  },
   { value: "other", label: "Something else", subjectTag: "Other" },
 ] as const satisfies readonly ContactTopicOption[];
 

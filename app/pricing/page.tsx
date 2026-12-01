@@ -41,7 +41,7 @@ const Pricing = () => {
         title={pricingPage.plansTitle}
         plans={plans}
         labels={pricingPage.planLabels}
-        footnote={pricingPage.laborNote}
+        footnote={[pricingPage.laborNote, pricingPage.additionalServicesNote]}
       />
 
       {/* Trust sits next to the plans so low rates read alongside how we protect quality. */}

@@ -6,6 +6,8 @@ type DetailListProps = {
   /** id for the h3, also labels the list. */
   id: string;
   title: string;
+  /** Optional sentence between the heading and the list. */
+  intro?: string;
   items: string[];
   /** "escalate" marks items handed back to the client. */
   marker?: "check" | "escalate" | "outcome";
@@ -24,6 +26,7 @@ const markers: Record<NonNullable<DetailListProps["marker"]>, string> = {
 const DetailList = ({
   id,
   title,
+  intro,
   items,
   marker = "check",
   as: Heading = "h3",
@@ -41,6 +44,9 @@ const DetailList = ({
       >
         {title}
       </Heading>
+      {isFilled(intro) && (
+        <p className="mt-2 leading-relaxed text-navy/75">{intro}</p>
+      )}
       <ul aria-labelledby={id} className="mt-4 flex flex-col gap-3">
         {visible.map((item) => (
           <li key={item} className="flex items-start gap-3">

@@ -17,8 +17,8 @@ type PricingTableProps = {
   /** Already passed through filled(). */
   plans: PricingPlan[];
   labels: { features: string };
-  /** Note under the grid, e.g. "Rates are for labor only…". */
-  footnote?: string;
+  /** Note under the grid, e.g. "Rates are for labor only…". One paragraph per string. */
+  footnote?: string | string[];
   tone?: "white" | "surface";
 };
 
@@ -34,6 +34,9 @@ const PricingTable = ({
   if (plans.length === 0) return null;
 
   const titleId = `${id}-title`;
+  const notes = (Array.isArray(footnote) ? footnote : [footnote]).filter(
+    isFilled,
+  );
 
   return (
     <Section id={id} labelledBy={titleId} tone={tone}>
@@ -119,15 +122,17 @@ const PricingTable = ({
         })}
       </ul>
 
-      {isFilled(footnote) && (
-        <p
+      {notes.length > 0 && (
+        <div
           className={cn(
-            "mt-8 rounded-xl border border-navy/10 p-5 text-sm leading-relaxed text-navy/80",
+            "mt-8 flex flex-col gap-2 rounded-xl border border-navy/10 p-5 text-sm leading-relaxed text-navy/80",
             tone === "surface" ? "bg-white" : "bg-surface",
           )}
         >
-          {footnote}
-        </p>
+          {notes.map((note) => (
+            <p key={note}>{note}</p>
+          ))}
+        </div>
       )}
     </Section>
   );

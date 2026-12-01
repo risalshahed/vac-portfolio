@@ -15,6 +15,7 @@ export const pricingPage: InnerPage & {
   plansTitle: string;
   planLabels: { features: string };
   laborNote: string;
+  additionalServicesNote: string;
   weekendIntro: SectionIntro;
   trustIntro: SectionIntro;
   faqIntro: SectionIntro;
@@ -37,6 +38,8 @@ export const pricingPage: InnerPage & {
   planLabels: { features: "What's included" },
   laborNote:
     "Rates are for labor only. Software, tools, subscriptions and other third-party costs are billed separately or paid by the client.",
+  additionalServicesNote:
+    "Additional services (sales support and marketing operations) are billed at the same Shared VA or Dedicated VA hourly rates.",
   weekendIntro: {
     eyebrow: "Weekend support",
     title: "Weekend plans",

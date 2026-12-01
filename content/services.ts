@@ -1,4 +1,9 @@
-import type { CtaBannerContent, InnerPage, Service } from "@/types/content";
+import type {
+  CtaBannerContent,
+  DetailGroupsContent,
+  InnerPage,
+  Service,
+} from "@/types/content";
 import { homeCrumb } from "@/content/site";
 
 export const servicesPage: InnerPage = {
@@ -22,6 +27,42 @@ export const serviceLabels = {
   included: "What's included",
   escalated: "What we escalate to you",
   outcomes: "Typical outcomes",
+};
+
+export const ADDITIONAL_SERVICES_ID = "additional-services";
+
+/** Add-ons on top of a VA plan, billed at the standard hourly rates. */
+export const additionalServices: DetailGroupsContent = {
+  intro: { title: "Additional services" },
+  groups: [
+    {
+      title: "Sales support",
+      intro:
+        "Process-driven sales work, done by your virtual assistant at the standard hourly rate.",
+      items: [
+        "Lead list building: We build and verify lists of target customers from sources like Apollo, LinkedIn and Google Maps.",
+        "Appointment setting (SDR): We send outbound emails and LinkedIn messages, handle the replies and book meetings on your calendar.",
+        "Quote and lead follow-up: We follow up on every quote and new lead, so fewer leads slip away. Useful for home services, auto and construction businesses.",
+        "CRM upkeep: We keep your pipeline up to date, remove duplicates and move deals to the right stage in HubSpot, Pipedrive or GoHighLevel.",
+        "Customer win-back: We contact inactive customers and cancelled members by email or SMS to bring them back.",
+      ],
+      note: "We only call or text contacts who have given consent. We don't make cold calls or send cold SMS.",
+    },
+    {
+      title: "Marketing operations",
+      intro:
+        "Day-to-day marketing work that keeps your channels running, done by your virtual assistant at the standard hourly rate.",
+      items: [
+        "Review and reputation management: We ask customers for reviews, reply to reviews and escalate negative reviews to you. Works for car washes, clinics, salons and other local businesses.",
+        "Google Business Profile management: We keep your posts, photos, Q&A and opening hours up to date, so local customers can find you.",
+        "Social media management: We schedule content, reply to comments and DMs, and turn one piece of content into several formats.",
+        "Email marketing operations: We set up campaigns in Klaviyo or Mailchimp, segment your lists and run abandoned-cart and win-back flows. Ideal for Shopify stores.",
+        "Marketplace listings: We write and optimize product listings on Amazon, Etsy and Shopify.",
+        "Ad operations support: We build campaign reports, upload creatives and check budget pacing. This is operations support, not ad strategy.",
+      ],
+    },
+  ],
+  note: "Software, subscriptions and ad spend are not included. This covers tools such as Apollo, HubSpot, Pipedrive, GoHighLevel, Klaviyo and Mailchimp. You pay for these directly.",
 };
 
 export const servicesCta: CtaBannerContent = {

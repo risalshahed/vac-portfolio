@@ -163,13 +163,19 @@ export type PlansAtAGlance = {
 /** A titled group of bullet lists, e.g. "Every plan includes". */
 export type DetailGroup = {
   title: string;
+  /** Optional sentence under the card title. */
+  intro?: string;
   items: string[];
   marker?: "check" | "escalate" | "outcome";
+  /** Optional small print under the list. */
+  note?: string;
 };
 
 export type DetailGroupsContent = {
   intro: SectionIntro;
   groups: DetailGroup[];
+  /** Optional small print under the cards. */
+  note?: string;
   cta?: Cta;
 };
 
