@@ -1,6 +1,7 @@
 import CtaBanner from "@/components/sections/CtaBanner";
 import Faq from "@/components/sections/Faq";
 import Hero from "@/components/sections/Hero";
+import HowWeHandleSupport from "@/components/sections/HowWeHandleSupport";
 import IndustryCards from "@/components/sections/IndustryCards";
 import ProcessSteps from "@/components/sections/ProcessSteps";
 import ProofHighlight from "@/components/sections/ProofHighlight";
@@ -24,6 +25,14 @@ import {
 } from "@/content/home";
 import { homeIndustryCards, industriesIntro } from "@/content/industries";
 import { site } from "@/content/site";
+import {
+  defaultSupportTicketId,
+  storePolicy,
+  supportPlaybookIntro,
+  supportPrinciples,
+  supportShowcaseLabels,
+  supportTickets,
+} from "@/content/support-playbook";
 import { filled } from "@/lib/content";
 import { buildFaqPageJsonLd, buildPageMetadata } from "@/lib/seo";
 
@@ -58,7 +67,18 @@ const Home = () => {
       />
       <ProofHighlight id="experience" content={experienceHighlight} />
       <TrustAndSecurity id="trust" intro={trustIntro} items={trustItems} />
-      <Faq id="faq" intro={homeFaqIntro} items={faqItems} />
+      <HowWeHandleSupport
+        id="how-we-handle-support"
+        intro={supportPlaybookIntro}
+        items={supportPrinciples}
+        tickets={supportTickets}
+        policy={storePolicy}
+        labels={supportShowcaseLabels}
+        defaultTicketId={defaultSupportTicketId}
+        tone="surface"
+      />
+      {/* white keeps the surface/white alternation after the support section */}
+      <Faq id="faq" intro={homeFaqIntro} items={faqItems} tone="white" />
       <CtaBanner id="get-started" content={homeCta} />
       {faqItems.length > 0 && <JsonLd data={buildFaqPageJsonLd(faqItems)} />}
     </>

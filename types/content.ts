@@ -259,3 +259,111 @@ export type ContactTopicOption = SelectOption & {
   /** Short tag for the notification email subject, e.g. "Audit". */
   subjectTag: string;
 };
+
+/* Support playbook: how we handle Shopify support tickets. */
+
+/** A list item, optionally with a bold lead-in, e.g. "Replacement:". */
+export type MessageListItem = string | { lead: string; text: string };
+
+export type MessageList = {
+  /** Shown bold above the list, e.g. "How to return:". */
+  heading?: string;
+  ordered?: boolean;
+  items: MessageListItem[];
+};
+
+/** A paragraph, or a list inside a message. */
+export type MessageBlock = string | MessageList;
+
+export type TicketMessage = {
+  /** customer: incoming; agent: our reply; internal: escalation note; manager: the store's manager. */
+  kind: "customer" | "agent" | "internal" | "manager";
+  /** e.g. "Customer", "First reply (options)", "Internal escalation note". */
+  label: string;
+  /** When it happened, e.g. "After the item arrived". */
+  context?: string;
+  /** Bold first line, e.g. the escalation note header. */
+  heading?: string;
+  body: MessageBlock[];
+  /** Sign-off lines, e.g. ["Best regards,", "VAC Customer Support Executive", "[Store Name]"]. */
+  signature?: string[];
+};
+
+export type SupportTicket = {
+  /** Used for tab and panel ids. */
+  id: string;
+  number: number;
+  /** Short label for the tab, e.g. "Damaged item". */
+  tabLabel: string;
+  title: string;
+  /** Short badge, e.g. "Escalation required". */
+  tag: string;
+  order: string;
+  customerMessage: TicketMessage;
+  actions: string[];
+  reply: TicketMessage;
+  /** Escalation note, manager and customer replies, final reply (in order). */
+  followUp?: TicketMessage[];
+};
+
+export type SupportPolicyItem = {
+  label: string;
+  text: string;
+};
+
+export type PlaybookStep = {
+  text: string;
+  branches?: string[];
+};
+
+export type RefundSop = {
+  title: string;
+  intro: string;
+  steps: PlaybookStep[];
+};
+
+export type DecisionRow = {
+  situation: string;
+  shipped: string;
+  action: string;
+  restock: string;
+};
+
+export type DecisionTable = {
+  title: string;
+  intro: string;
+  columns: {
+    situation: string;
+    shipped: string;
+    action: string;
+    restock: string;
+  };
+  rows: DecisionRow[];
+};
+
+export type EscalationRules = {
+  title: string;
+  intro: string;
+  questions: string[];
+  rule: string;
+  noteIntro: string;
+  noteStructure: string[];
+};
+
+export type ReplyChecklist = {
+  title: string;
+  intro: string;
+  items: string[];
+};
+
+/** UI labels for the homepage ticket showcase. */
+export type SupportShowcaseLabels = {
+  ticketsTitle: string;
+  ticketsIntro?: string;
+  tabListLabel: string;
+  ticketPrefix: string;
+  orderPrefix: string;
+  actions: string;
+  followUp: string;
+  policyTitle: string;
+};
