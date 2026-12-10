@@ -33,6 +33,55 @@ export const hero: Hero = {
     variant: "secondary",
   },
   note: "From $2.80/hr. Prepaid monthly in USD. 30-day paid pilot available.",
+  visual: {
+    ariaLabel:
+      "Example of a VAC assistant's daily queue across inbox, SMS, reviews, orders and data entry",
+    title: "Today's queue",
+    badge: "Following your SOPs",
+    items: [
+      {
+        channel: "inbox",
+        label: "Inbox",
+        task: "“Where's my order?” answered",
+        tag: "Online store",
+        status: "done",
+      },
+      {
+        channel: "sms",
+        label: "SMS",
+        task: "Saturday detailing booking confirmed",
+        tag: "Car wash",
+        status: "done",
+      },
+      {
+        channel: "reviews",
+        label: "Reviews",
+        task: "Replied to a 3-star Google review",
+        status: "done",
+      },
+      {
+        channel: "orders",
+        label: "Orders",
+        task: "Refund above limit, sent to owner for approval",
+        status: "escalated",
+      },
+      {
+        channel: "data",
+        label: "Data entry",
+        task: "Weekly invoices reconciled",
+        status: "in-progress",
+      },
+    ],
+    statusLabels: {
+      done: "Done",
+      "in-progress": "In progress",
+      escalated: "Escalated",
+    },
+    report: {
+      title: "Weekly report",
+      detail: "Sent every Friday",
+    },
+  },
 };
 
 export const plateIntro: SectionIntro = {

@@ -217,6 +217,33 @@ export type Hero = {
   primaryCta: Cta;
   secondaryCta?: Cta;
   note?: string;
+  visual?: HeroVisual;
+};
+
+export type HeroQueueChannel = "inbox" | "sms" | "reviews" | "orders" | "data";
+
+export type HeroQueueStatus = "done" | "in-progress" | "escalated";
+
+export type HeroQueueItem = {
+  channel: HeroQueueChannel;
+  label: string;
+  task: string;
+  /** Optional industry tag, e.g. "Online store". */
+  tag?: string;
+  status: HeroQueueStatus;
+};
+
+/** Illustrative "daily queue" card shown beside the home hero. */
+export type HeroVisual = {
+  ariaLabel: string;
+  title: string;
+  badge: string;
+  items: HeroQueueItem[];
+  statusLabels: Record<HeroQueueStatus, string>;
+  report: {
+    title: string;
+    detail: string;
+  };
 };
 
 export type Stat = {

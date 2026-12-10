@@ -54,3 +54,15 @@
     scroll-behavior: auto;
   }
 }
+
+/* Home hero queue rows (used via motion-safe:, so reduced-motion users see them static). */
+@keyframes hero-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
