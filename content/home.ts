@@ -10,7 +10,7 @@ import type {
 import { vshNote, vshRoutingNote, vshUrl } from "@/content/site";
 
 export const homeMeta: PageMeta = {
-  title: "Virtual assistants for small and medium businesses",
+  title: "Virtual Assistants for Small and Medium Businesses",
   description:
     "Virtual assistants for small and medium businesses in the US and UK. Shopify and car wash specialists, with weekday, weekend or 24/7 coverage from $2.80/hr.",
   path: "/",

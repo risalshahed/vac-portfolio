@@ -233,7 +233,7 @@ export type HeroQueueItem = {
   status: HeroQueueStatus;
 };
 
-/** Illustrative "daily queue" card shown beside the home hero. */
+/** Illustrative "daily queue" card shown beside the home hero */
 export type HeroVisual = {
   ariaLabel: string;
   title: string;

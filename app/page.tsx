@@ -24,7 +24,6 @@ import {
   trustItems,
 } from "@/content/home";
 import { homeIndustryCards, industriesIntro } from "@/content/industries";
-import { site } from "@/content/site";
 import {
   defaultSupportTicketId,
   storePolicy,
@@ -36,11 +35,8 @@ import {
 import { filled } from "@/lib/content";
 import { buildFaqPageJsonLd, buildPageMetadata } from "@/lib/seo";
 
-// The layout's title template skips its own segment, so add the brand here.
-export const metadata = buildPageMetadata({
-  ...homeMeta,
-  title: `${homeMeta.title} | ${site.name}`,
-});
+// The layout's title template skips its own segment, so the home title has no brand suffix.
+export const metadata = buildPageMetadata(homeMeta);
 
 const Home = () => {
   const faqItems = filled(homeFaq);
