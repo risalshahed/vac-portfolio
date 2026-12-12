@@ -13,14 +13,6 @@ const nextConfig: NextConfig = {
       { source: "/industries", destination: "/who-we-help", permanent: true },
     ];
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
