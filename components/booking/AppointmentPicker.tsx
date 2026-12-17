@@ -8,6 +8,10 @@ import {
   type ReactNode,
 } from "react";
 import { ChevronLeft, ChevronRight, Globe } from "lucide-react";
+import {
+  refreshBookedSlots,
+  useBookedSlots,
+} from "@/components/booking/useBookedSlots";
 import { bookingPicker } from "@/content/booking";
 import {
   compareLocalDate,
@@ -67,16 +71,11 @@ const StepTitle = ({
   );
 };
 
-type AppointmentPickerProps = {
-  /** Already-booked slots (UTC ISO). Empty until a DB exists. */
-  bookedSlots?: string[];
-};
-
 // Date + time slot picker. The selected slot (UTC ISO) and viewer time zone go to the form via inputs.
-const AppointmentPicker = ({ bookedSlots = [] }: AppointmentPickerProps) => {
+const AppointmentPicker = () => {
   const now = useNow();
   const isClient = now !== 0;
-  const booked = new Set(bookedSlots);
+  const booked = useBookedSlots();
   const today = toLocalDate(new Date(now));
 
   const [view, setView] = useState<{ year: number; month: number } | null>(
@@ -151,6 +150,7 @@ const AppointmentPicker = ({ bookedSlots = [] }: AppointmentPickerProps) => {
   const selectDate = (date: LocalDate) => {
     setSelectedDate(date);
     setSelectedSlot(null);
+    void refreshBookedSlots();
     if (date.month !== viewMonth.month || date.year !== viewMonth.year)
       setView({ year: date.year, month: date.month });
   };
@@ -287,7 +287,8 @@ const AppointmentPicker = ({ bookedSlots = [] }: AppointmentPickerProps) => {
             {isClient && (
               <p className="flex items-center gap-1.5 text-sm leading-none text-navy/70">
                 <Globe className="size-4 shrink-0" aria-hidden="true" />
-                {bookingPicker.timeZoneNote} ({timeZoneLabel(timeZone)})
+                {bookingPicker.timeZoneNote} (
+                {timeZoneLabel(timeZone, new Date(daySlots[0] ?? now))})
               </p>
             )}
           </div>
@@ -301,6 +302,8 @@ const AppointmentPicker = ({ bookedSlots = [] }: AppointmentPickerProps) => {
               {daySlots.map((slot) => {
                 const bookable = isSlotBookable(slot, now, booked);
                 const isSelected = activeSlot === slot;
+                const isPast = slot <= now;
+                const isBooked = !bookable && !isPast;
                 return (
                   <button
                     key={slot}
@@ -311,21 +314,32 @@ const AppointmentPicker = ({ bookedSlots = [] }: AppointmentPickerProps) => {
                     onClick={() => setSelectedSlot(slot)}
                     title={
                       !bookable
-                        ? slot <= now
+                        ? isPast
                           ? bookingPicker.slotPassed
                           : bookingPicker.slotBooked
                         : undefined
                     }
                     className={cn(
-                      "rounded-xl border px-2 py-3.5 text-sm leading-none font-medium whitespace-nowrap transition-colors sm:text-base",
+                      "flex flex-col items-center justify-center gap-1 rounded-xl border px-2 text-sm leading-none font-medium whitespace-nowrap transition-colors sm:text-base",
+                      // Both fit the same row height
+                      isBooked ? "py-1.5" : "py-3.5",
                       isSelected
                         ? "cursor-pointer border-navy bg-navy text-white"
                         : bookable
                           ? "cursor-pointer border-navy/15 bg-white text-navy hover:border-navy"
-                          : "cursor-not-allowed border-navy/10 bg-surface text-navy/40 line-through",
+                          : isBooked
+                            ? "cursor-not-allowed border-dashed border-navy/25 bg-surface text-navy/50"
+                            : "cursor-not-allowed border-navy/10 bg-surface text-navy/40 line-through",
                     )}
                   >
-                    {formatSlotTime(slot)}
+                    <span className={cn(isBooked && "line-through")}>
+                      {formatSlotTime(slot)}
+                    </span>
+                    {isBooked && (
+                      <span className="text-xs leading-none font-semibold text-navy/70">
+                        {bookingPicker.bookedLabel}
+                      </span>
+                    )}
                   </button>
                 );
               })}

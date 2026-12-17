@@ -7,6 +7,7 @@ import {
   bookingEmail,
   bookingFields,
   bookingMessages,
+  bookingServiceOptions,
   fillTemplate,
   type BookingFieldKey,
 } from "@/content/booking";
@@ -14,9 +15,9 @@ import {
   BOOKING_CONFIG,
   buildIcs,
   formatSlotFull,
-  getBookedSlots,
   isValidSlot,
 } from "@/lib/booking";
+import { saveBooking } from "@/lib/bookingStore";
 import type { InquiryState } from "@/types/booking";
 
 // Gmail SMTP (free, ~500 mails/day). Credentials in .env.local
@@ -56,7 +57,13 @@ export const sendInquiry = async (
   formData: FormData,
 ): Promise<InquiryState> => {
   const data = Object.fromEntries(
-    bookingFields.map((f) => [f.key, String(formData.get(f.key) ?? "").trim()]),
+    bookingFields.map((f) => [
+      f.key,
+      // Browsers send line breaks as \r\n, which would count twice against maxLength
+      String(formData.get(f.key) ?? "")
+        .replace(/\r\n/g, "\n")
+        .trim(),
+    ]),
   ) as Record<BookingFieldKey, string>;
 
   const missing = bookingFields.filter((f) => f.required && !data[f.key]);
@@ -67,6 +74,19 @@ export const sendInquiry = async (
         fields: missing.map((f) => f.label).join(", "),
       }),
     };
+  }
+  const tooLong = bookingFields.find((f) => data[f.key].length > f.maxLength);
+  if (tooLong) {
+    return {
+      status: "error",
+      message: fillTemplate(bookingMessages.tooLong, {
+        field: tooLong.label,
+        max: tooLong.maxLength,
+      }),
+    };
+  }
+  if (!bookingServiceOptions.some((option) => option.value === data.service)) {
+    return { status: "error", message: bookingMessages.invalidService };
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     return { status: "error", message: bookingMessages.invalidEmail };
@@ -81,11 +101,6 @@ export const sendInquiry = async (
   if (!isValidSlot(slot) || Date.parse(slot) <= Date.now()) {
     return { status: "error", message: bookingMessages.slotUnavailable };
   }
-  // TODO (DB): save the booking here with the slot as a UTC timestamp (never local time) and a
-  // unique constraint on it to prevent double booking. The UI converts it to each viewer's time zone.
-  if ((await getBookedSlots()).includes(new Date(slot).toISOString())) {
-    return { status: "error", message: bookingMessages.slotTaken };
-  }
   const slotMs = Date.parse(slot);
   const viewerTimeZone = validTimeZone(clientTimeZone);
   const businessTime = formatSlotFull(slotMs, BOOKING_CONFIG.timeZone);
@@ -93,15 +108,38 @@ export const sendInquiry = async (
     ? formatSlotFull(slotMs, viewerTimeZone)
     : "-";
 
+  // Save first: this reserves the slot, so emails only go out for a confirmed booking
+  try {
+    const result = await saveBooking({ slot, timeZone: viewerTimeZone, data });
+    if (result === "taken") {
+      return { status: "error", message: bookingMessages.slotTaken };
+    }
+  } catch (err) {
+    console.error("[booking] Failed to save booking", err);
+    return { status: "error", message: bookingMessages.generic };
+  }
+
+  // From here the call is booked. An email problem is logged and never undoes it
+  const success = (confirmationSent: boolean): InquiryState => ({
+    status: "success",
+    message: "",
+    booking: {
+      name: data.name,
+      slot: new Date(slot).toISOString(),
+      service: data.service,
+      confirmationSent,
+    },
+  });
+
   const gmailUser = process.env.GMAIL_USER;
   if (!gmailUser || !process.env.GMAIL_APP_PASSWORD) {
     const missingEnv = ["GMAIL_USER", "GMAIL_APP_PASSWORD"].filter(
       (k) => !process.env[k],
     );
     console.error(
-      `[booking] Missing env ${missingEnv.join(", ")}. Set them in .env.local and restart the dev server`,
+      `[booking] Booking saved, but no email was sent. Missing env ${missingEnv.join(", ")}. Set them and restart the server`,
     );
-    return { status: "error", message: bookingMessages.generic };
+    return success(false);
   }
 
   const recipients = (process.env.CONTACT_TO_EMAIL ?? "")
@@ -164,11 +202,10 @@ export const sendInquiry = async (
       icalEvent,
     });
   } catch (err) {
-    console.error("[booking] Failed to send owner email", err);
-    return { status: "error", message: bookingMessages.sendFailed };
+    console.error("[booking] Booking saved, but the owner email failed", err);
   }
 
-  // Confirmation email to the visitor. If it fails, the booking still reached the owner → still success
+  // Confirmation email to the visitor. If it fails, the booking is already saved → still success
   let confirmationSent = true;
   try {
     const when = viewerTimeZone ? clientTime : businessTime;
@@ -205,14 +242,5 @@ export const sendInquiry = async (
     console.error("[booking] Failed to send visitor confirmation email", err);
   }
 
-  return {
-    status: "success",
-    message: "",
-    booking: {
-      name: data.name,
-      slot: new Date(slot).toISOString(),
-      service: data.service,
-      confirmationSent,
-    },
-  };
+  return success(confirmationSent);
 };

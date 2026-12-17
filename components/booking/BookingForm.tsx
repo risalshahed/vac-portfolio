@@ -29,34 +29,36 @@ const field = (key: BookingFieldKey) => {
   };
 };
 
+const maxLengthOf = (key: BookingFieldKey) =>
+  bookingFields.find((f) => f.key === key)!.maxLength;
+
 // Input attributes per text field (type, autocomplete, …)
 const inputs: {
   key: BookingFieldKey;
   props: ComponentPropsWithoutRef<"input">;
 }[] = [
-  { key: "name", props: { autoComplete: "name", maxLength: 100 } },
+  { key: "name", props: { autoComplete: "name" } },
   {
     key: "email",
     props: {
       type: "email",
       autoComplete: "email",
       inputMode: "email",
-      maxLength: 254,
     },
   },
-  { key: "phone", props: { type: "tel", autoComplete: "tel", maxLength: 40 } },
+  { key: "phone", props: { type: "tel", autoComplete: "tel" } },
   {
     key: "address",
-    props: { autoComplete: "street-address", maxLength: 200 },
+    props: { autoComplete: "street-address" },
   },
-  { key: "company", props: { autoComplete: "organization", maxLength: 120 } },
+  { key: "company", props: { autoComplete: "organization" } },
   {
     key: "designation",
-    props: { autoComplete: "organization-title", maxLength: 100 },
+    props: { autoComplete: "organization-title" },
   },
   {
     key: "website",
-    props: { autoComplete: "url", inputMode: "url", maxLength: 200 },
+    props: { autoComplete: "url", inputMode: "url" },
   },
 ];
 
@@ -71,13 +73,17 @@ const BookingForm = ({ className, header }: BookingFormProps) => {
       {header}
       <div className="border-t border-navy/10" />
 
-      {/* TODO: when a DB exists → bookedSlots={await getBookedSlots()} */}
       <AppointmentPicker />
       <div className="border-t border-navy/10" />
 
       <div className="grid gap-5 sm:grid-cols-2">
         {inputs.map(({ key, props }) => (
-          <Input key={key} {...field(key)} {...props} />
+          <Input
+            key={key}
+            {...field(key)}
+            maxLength={maxLengthOf(key)}
+            {...props}
+          />
         ))}
         <Select
           {...field("service")}
@@ -99,7 +105,11 @@ const BookingForm = ({ className, header }: BookingFormProps) => {
         </p>
       </div>
 
-      <Textarea {...field("details")} maxLength={1000} rows={5} />
+      <Textarea
+        {...field("details")}
+        maxLength={maxLengthOf("details")}
+        rows={5}
+      />
     </InquiryForm>
   );
 };

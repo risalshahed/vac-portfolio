@@ -1,21 +1,20 @@
 // Shared appointment booking logic (used on both client and server). No Node-only imports here.
 //
 // Time zones:
-// - Business hours are defined in the business time zone (BOOKING_CONFIG, Asia/Dhaka).
+// - Calls can be booked 24/7. To limit the hours, change openMinutes/closeMinutes in BOOKING_CONFIG
+//   (defined in the business time zone, Asia/Dhaka).
 // - Each slot is a UTC instant (ISO string, e.g. "2026-11-19T07:30:00.000Z").
-// - DATABASE (phase 2): store the booking time in UTC (this ISO string / a UTC timestamp column),
-//   never as local time. The frontend always converts it to the viewer's own time zone, so a
-//   visitor in New York, London or Dhaka each sees the same slot in their local time.
-//
-// TODO (backend): BOOKING_CONFIG from admin/DB; booked slots from getBookedSlots().
+// - The database stores the booking time in UTC (lib/bookingStore.ts), never as local time. The
+//   frontend always converts it to the viewer's own time zone, so a visitor in New York, London or
+//   Dhaka each sees the same slot in their local time.
 
 export const BOOKING_CONFIG = {
   timeZone: "Asia/Dhaka",
   // Fixed offset is only safe for zones WITHOUT DST (Asia/Dhaka has none)
   utcOffsetMinutes: 6 * 60,
-  // Business hours (business time zone). Last slot start = closeMinutes - slotMinutes
-  openMinutes: 10 * 60,
-  closeMinutes: 22 * 60,
+  // Open all day (business time zone). Last slot start = closeMinutes - slotMinutes
+  openMinutes: 0,
+  closeMinutes: 24 * 60,
   slotMinutes: 30,
 } as const;
 
@@ -100,11 +99,6 @@ export const isValidSlot = (iso: string): boolean => {
     bizMinutes >= openMinutes &&
     bizMinutes + slotMinutes <= closeMinutes
   );
-};
-
-// TODO: fetch booked slots (UTC ISO) from the DB. Empty for now.
-export const getBookedSlots = async (): Promise<string[]> => {
-  return [];
 };
 
 // ---------- Formatting ----------

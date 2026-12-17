@@ -9,6 +9,7 @@ import {
 } from "react";
 import { Send } from "lucide-react";
 import BookingConfirmation from "@/components/booking/BookingConfirmation";
+import { refreshBookedSlots } from "@/components/booking/useBookedSlots";
 import Button from "@/components/ui/Button";
 import { bookingSection } from "@/content/booking";
 import { sendInquiry } from "@/lib/actions/booking";
@@ -38,6 +39,8 @@ const InquiryForm = ({ className, children }: InquiryFormProps) => {
       if (state.booking && !dialogRef.current?.open)
         dialogRef.current?.showModal();
     }
+    // Show the slot that was just booked (by this visitor or someone else)
+    if (state.status !== "idle") void refreshBookedSlots();
   }, [state]);
 
   return (

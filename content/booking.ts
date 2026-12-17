@@ -29,54 +29,63 @@ export const bookingFields = [
     key: "name",
     label: "Full name",
     required: true,
+    maxLength: 100,
     placeholder: "e.g., John Doe",
   },
   {
     key: "email",
     label: "Work email",
     required: true,
+    maxLength: 254,
     placeholder: "e.g., john@company.com",
   },
   {
     key: "phone",
     label: "Phone",
     required: true,
+    maxLength: 40,
     placeholder: "e.g., +1 555 123 4567",
   },
   {
     key: "address",
     label: "Address",
     required: true,
+    maxLength: 200,
     placeholder: "City, State, Country",
   },
   {
     key: "company",
     label: "Company name",
     required: true,
+    maxLength: 120,
     placeholder: "Your company",
   },
   {
     key: "designation",
     label: "Designation",
     required: false,
+    maxLength: 100,
     placeholder: "Your role",
   },
   {
     key: "website",
     label: "Company website",
     required: false,
+    maxLength: 200,
     placeholder: "yourbrand.com",
   },
   {
     key: "service",
     label: "Service interest",
     required: true,
+    maxLength: 100,
     placeholder: "Select a service",
   },
   {
     key: "details",
     label: "Project details",
     required: true,
+    maxLength: 1000,
     placeholder:
       "Your channels, rough volumes, the tools you use and the work you'd like taken off your plate.",
   },
@@ -103,6 +112,8 @@ export const bookingPicker = {
   selectDatePrompt: "Select a date to see open times.",
   slotPassed: "This time has passed",
   slotBooked: "Already booked",
+  /** Short label shown on a booked time. */
+  bookedLabel: "Booked",
   slotRequired: "Please choose a date and time for your call.",
   weekdays: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
 };
@@ -125,13 +136,15 @@ export const bookingConfirmation = {
 export const bookingMessages = {
   /** {fields} = comma-separated labels. */
   missingFields: "Please fill in: {fields}.",
+  /** {field} = field label, {max} = character limit. */
+  tooLong: "{field} must be {max} characters or fewer.",
   invalidEmail: "Please enter a valid email address.",
+  invalidService: "Please select a service from the list.",
   slotRequired: bookingPicker.slotRequired,
   slotUnavailable:
     "That time is no longer available. Please choose another slot.",
   slotTaken: "That time was just booked. Please choose another slot.",
   generic: "Something went wrong. Please try again later.",
-  sendFailed: "Couldn't send your booking. Please try again later.",
 };
 
 // Emails. {service}, {name}, {when}, {email}, {owner} are replaced in the action.
